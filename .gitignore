@@ -1,5 +1,23 @@
-node_modules/
-dist/
-.env
-*.log
 .DS_Store
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+
+# AI agent skills
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
