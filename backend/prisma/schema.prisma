@@ -11,3 +11,37 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  role      String   @default("USER")
+  bio       String?
+  createdAt DateTime @default(now())
+  books     Book[]
+}
+
+model Book {
+  id        Int       @id @default(autoincrement())
+  title     String
+  genre     String
+  synopsis  String
+  status    String    @default("Ongoing")
+  createdAt DateTime  @default(now())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapters  Chapter[]
+}
+
+model Chapter {
+  id            Int      @id @default(autoincrement())
+  chapterNumber Int
+  title         String
+  content       String
+  wordCount     Int
+  createdAt     DateTime @default(now())
+  bookId        Int
+  book          Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+}

@@ -9,7 +9,17 @@ import { BooksModule } from './books/books.module.js';
 import { ChaptersModule } from './chapters/chapters.module.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true, envFilePath: '../.env' }), PrismaModule, AuthModule, UsersModule, BooksModule, ChaptersModule],
+  imports: [
+    ConfigModule.forRoot({ 
+    isGlobal: true, 
+    envFilePath: '../.env' 
+  }), 
+  PrismaModule, 
+  AuthModule, 
+  UsersModule, 
+  BooksModule, 
+  ChaptersModule
+],
   controllers: [AppController],
   providers: [AppService],
 })
