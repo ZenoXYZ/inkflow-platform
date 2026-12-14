@@ -1,4 +1,4 @@
-.webnovel-navbar {
+.inkflow-navbar {
   background-color: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid #e5e7eb;
@@ -6,14 +6,14 @@
   padding-bottom: 0.75rem;
 }
 
-.webnovel-nav-link {
+.inkflow-nav-link {
   color: #111827 !important;
   font-weight: 500;
   border-radius: 999px;
   transition: all 0.15s ease-in-out;
 }
 
-.webnovel-nav-link:hover {
+.inkflow-nav-link:hover {
   color: #111827 !important;
   background-color: #f3f4f6;
 }
@@ -22,7 +22,7 @@
   transition: color 0.2s ease, transform 0.25s ease;
 }
 
-.webnovel-nav-link:hover .browse-icon {
+.inkflow-nav-link:hover .browse-icon {
   color: #4f46e5;
   transform: rotate(20deg) scale(1.1);
 }
