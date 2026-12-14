@@ -1,4 +1,4 @@
-# WebNovel Platform
+# InkFlow
 
 Aplikacja webowa do publikowania powieści internetowych podzielonych na rozdziały przez autorów i pozwalająca czytelnikom na ich przeglądanie i czytanie.
 

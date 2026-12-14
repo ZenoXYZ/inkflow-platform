@@ -4,10 +4,10 @@ import './AppNavbar.css';
 
 export function AppNavbar() {
   return (
-    <Navbar expand="lg" sticky="top" className="webnovel-navbar mb-4">
+    <Navbar expand="lg" sticky="top" className="inkflow-navbar mb-4">
       <Container className="position-relative">
         <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-2 fw-bold fs-4">
-          <span>PlaceholderBrand</span>
+          Ink<span style={{ color: '#4f46e5' }}>Flow</span>
         </Navbar.Brand>
 
         <Navbar.Toggle aria-controls="main-navbar" className="border-0 shadow-none" />
@@ -17,7 +17,7 @@ export function AppNavbar() {
             <Nav.Link
               as={Link}
               to="/"
-              className="webnovel-nav-link d-flex align-items-center gap-2 px-3"
+              className="inkflow-nav-link d-flex align-items-center gap-2 px-3"
             >
               <span>Browse</span>
             </Nav.Link>
@@ -32,7 +32,7 @@ export function AppNavbar() {
           </Form>
 
           <Nav className="mt-2 mt-lg-0">
-            <Nav.Link as={Link} to="/login" className="webnovel-nav-link px-3">
+            <Nav.Link as={Link} to="/login" className="inkflow-nav-link px-3">
               Login
             </Nav.Link>
           </Nav>
