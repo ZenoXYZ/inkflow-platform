@@ -12,6 +12,14 @@ datasource db {
   provider = "postgresql"
 }
 
+enum BookStatus {
+  ONGOING
+  COMPLETED
+  DROPPED
+  HIATUS
+  INACTIVE
+}
+
 model User {
   id        Int      @id @default(autoincrement())
   username  String   @unique
@@ -28,7 +36,7 @@ model Book {
   title     String
   genre     String
   synopsis  String
-  status    String    @default("Ongoing")
+  status    BookStatus    @default(ONGOING)
   createdAt DateTime  @default(now())
   userId    Int
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
