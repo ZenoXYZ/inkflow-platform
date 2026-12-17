@@ -3,14 +3,7 @@ import { Request } from 'express';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { UsersService } from './users.service.js';
-
-interface AuthenticatedRequest extends Request {
-  user: {
-    id: number;
-    email: string;
-    role: string;
-  };
-}
+import type { AuthenticatedRequest } from '../auth/interfaces/authenticated-request.interface.js';
 
 @Controller('users')
 export class UsersController {
