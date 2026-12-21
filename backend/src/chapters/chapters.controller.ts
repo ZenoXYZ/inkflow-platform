@@ -1,34 +1,39 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Req, UseGuards, ParseIntPipe } from '@nestjs/common';
 import { ChaptersService } from './chapters.service.js';
 import { CreateChapterDto } from './dto/create-chapter.dto.js';
 import { UpdateChapterDto } from './dto/update-chapter.dto.js';
+import type { AuthenticatedRequest } from '../auth/interfaces/authenticated-request.interface.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
-@Controller('chapters')
+@Controller()
 export class ChaptersController {
   constructor(private readonly chaptersService: ChaptersService) {}
 
-  @Post()
-  create(@Body() createChapterDto: CreateChapterDto) {
-    return this.chaptersService.create(createChapterDto);
+  @UseGuards(JwtAuthGuard)
+  @Post('books/:bookId/chapters')
+  create(@Param('bookId', ParseIntPipe) bookId: number, @Req() req: AuthenticatedRequest, @Body() createChapterDto: CreateChapterDto) {
+    return this.chaptersService.create(bookId, req.user.id, req.user.role, createChapterDto);
   }
 
-  @Get()
-  findAll() {
-    return this.chaptersService.findAll();
+  @Get('books/:bookId/chapters')
+  findAllByBook(@Param('bookId', ParseIntPipe) bookId : number) {
+    return this.chaptersService.findAllByBook(bookId);
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.chaptersService.findOne(+id);
+  @Get('chapters/:id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.chaptersService.findOne(id);
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateChapterDto: UpdateChapterDto) {
-    return this.chaptersService.update(+id, updateChapterDto);
+  @UseGuards(JwtAuthGuard)
+  @Patch('chapters/:id')
+  update(@Param('id', ParseIntPipe) id: number, @Req() req: AuthenticatedRequest, @Body() updateChapterDto: UpdateChapterDto) {
+    return this.chaptersService.update(id, req.user.id, req.user.role, updateChapterDto);
   }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.chaptersService.remove(+id);
+  @UseGuards(JwtAuthGuard)
+  @Delete('chapters/:id')
+  remove(@Param('id', ParseIntPipe) id: number, @Req() req: AuthenticatedRequest) {
+    return this.chaptersService.remove(id, req.user.id, req.user.role);
   }
 }
