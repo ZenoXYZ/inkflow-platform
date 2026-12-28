@@ -28,7 +28,7 @@ export function buildPaginatedResponse<T>(
             limit,
             totalPages,
             hasNextPage: page < totalPages,
-            hasPreviousPage: page > 1
+            hasPreviousPage: page > 1 && totalPages > 0
         }
     };
 }
