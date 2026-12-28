@@ -3,6 +3,8 @@ import { CreateBookDto } from './dto/create-book.dto.js';
 import { UpdateBookDto } from './dto/update-book.dto.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { GetBooksQueryDto } from './dto/get-books-query.dto.js';
+import { buildPaginatedResponse } from '../common/utils/pagination.util.js';
 
 const BOOK_SELECT = {
   id: true,
@@ -42,28 +44,45 @@ export class BooksService {
     });
   }
 
-  findAll() {
-    return this.prisma.book.findMany({
-      select: BOOK_SELECT,
-      orderBy: { createdAt: 'desc' }
-    });
+  async findAll(query: GetBooksQueryDto) {
+    const { page, limit, search, genre, status, userId, order } = query;
+    const skip = (page - 1) * limit;
+
+    const where: Prisma.BookWhereInput = {
+      ...(genre && { genre: { equals: genre, mode: 'insensitive' } }),
+      ...(status && { status }),
+      ...(userId && { userId }),
+      ...(search && {
+        OR: [
+          { title: { contains: search, mode: 'insensitive' } },
+          { synopsis: { contains: search, mode: 'insensitive'} }
+        ]
+      })
+    };
+
+    const [books, total] = await Promise.all([
+      this.prisma.book.findMany({
+        where,
+        select: BOOK_SELECT,
+        orderBy: [{ createdAt: order}, { id: order }],
+        skip,
+        take: limit
+      }),
+      this.prisma.book.count({ where })
+    ]);
+
+    return buildPaginatedResponse(books, total, page, limit);
+    // return this.prisma.book.findMany({
+    //   select: BOOK_SELECT,
+    //   orderBy: { createdAt: 'desc' }
+    // });
   }
 
   async findOne(id: number) {
     const book = await this.prisma.book.findUnique({
       where: { id },
       select: {
-        ...BOOK_SELECT,
-        chapters: {
-          select: {
-            id: true,
-            chapterNumber: true,
-            title: true,
-            wordCount: true,
-            createdAt: true
-          },
-          orderBy: { chapterNumber: 'asc' }
-        }
+        ...BOOK_SELECT
       }
     });
 

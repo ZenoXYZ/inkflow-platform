@@ -4,6 +4,8 @@ import { UpdateChapterDto } from './dto/update-chapter.dto.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { BooksService } from '../books/books.service.js';
+import { GetChaptersQueryDto } from './dto/get-chapters-query-dto.js';
+import { buildPaginatedResponse } from '../common/utils/pagination.util.js';
 
 const CHAPTER_SUMMARY_SELECT = {
   id: true,
@@ -58,7 +60,7 @@ export class ChaptersService {
     });
   }
 
-  async findAllByBook(bookId: number) {
+  async findAllByBook(bookId: number, query: GetChaptersQueryDto) {
     const book = await this.prisma.book.findUnique({
       where: { id: bookId },
       select: { id: true }
@@ -68,11 +70,21 @@ export class ChaptersService {
       throw new NotFoundException(`Book #${bookId} not found`);
     }
 
-    return this.prisma.chapter.findMany({
-      where: { bookId },
-      select: CHAPTER_SUMMARY_SELECT,
-      orderBy: { chapterNumber: 'asc' }
-    });
+    const { page, limit, order } = query;
+    const skip = (page - 1) * limit
+
+    const [chapters, total] = await Promise.all([
+      this.prisma.chapter.findMany({
+        where: { bookId },
+        select: CHAPTER_SUMMARY_SELECT,
+        orderBy: [{ chapterNumber: order }, { id: order }],
+        skip,
+        take: limit
+      }),
+      this.prisma.chapter.count({ where: { bookId }})
+    ]);
+
+    return buildPaginatedResponse(chapters, total, page, limit);
   }
 
   async findOne(id: number) {
