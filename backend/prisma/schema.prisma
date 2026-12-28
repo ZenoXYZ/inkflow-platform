@@ -41,6 +41,10 @@ model Book {
   userId    Int
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   chapters  Chapter[]
+  @@index([createdAt])
+  @@index([genre])
+  @@index([status])
+  @@index([userId])
 }
 
 model Chapter {
@@ -52,4 +56,5 @@ model Chapter {
   createdAt     DateTime @default(now())
   bookId        Int
   book          Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  @@index([bookId, chapterNumber])
 }
