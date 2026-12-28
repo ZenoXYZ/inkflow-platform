@@ -1,9 +1,10 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Req, UseGuards, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Req, UseGuards, ParseIntPipe, Query } from '@nestjs/common';
 import { ChaptersService } from './chapters.service.js';
 import { CreateChapterDto } from './dto/create-chapter.dto.js';
 import { UpdateChapterDto } from './dto/update-chapter.dto.js';
 import type { AuthenticatedRequest } from '../auth/interfaces/authenticated-request.interface.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { GetChaptersQueryDto } from './dto/get-chapters-query-dto.js';
 
 @Controller()
 export class ChaptersController {
@@ -16,8 +17,8 @@ export class ChaptersController {
   }
 
   @Get('books/:bookId/chapters')
-  findAllByBook(@Param('bookId', ParseIntPipe) bookId : number) {
-    return this.chaptersService.findAllByBook(bookId);
+  findAllByBook(@Param('bookId', ParseIntPipe) bookId : number, @Query() query: GetChaptersQueryDto) {
+    return this.chaptersService.findAllByBook(bookId, query);
   }
 
   @Get('chapters/:id')
