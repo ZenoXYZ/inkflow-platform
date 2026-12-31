@@ -23,7 +23,7 @@ export function buildQuery(params?: Record<string, string | number | undefined>)
   }
 
   const qs = search.toString();
-  return qs ? `${qs}` : '';
+  return qs ? `?${qs}` : '';
 }
 
 
