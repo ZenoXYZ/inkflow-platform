@@ -4,6 +4,8 @@ import { AppNavbar } from './components/AppNavbar';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { AuthProvider } from './context/AuthContext';
+import { BooksPage } from './pages/BooksPage';
+import { BookDetailPage } from './pages/BookDetailPage';
 
 export default function App() {
   return (
@@ -13,9 +15,9 @@ export default function App() {
         <Container className="py-4">
           <Routes>
             {/* Public routes */}
-            {/* <Route path="/" element={<BooksPage />} /> */}
-            {/* <Route path="/books" element={<Navigate to="/" replace />} /> */}
-            {/* <Route path="/books/:id" element={<BookDetailPage />} /> */}
+            <Route path="/" element={<BooksPage />} />
+            <Route path="/books" element={<Navigate to="/" replace />} />
+            <Route path="/books/:id" element={<BookDetailPage />} />
             {/* <Route path="/chapters/:id" element={<ChapterReaderPage />} /> */}
             {/* <Route path="/users/:id" element={<AuthorProfilePage />} /> */}
 
